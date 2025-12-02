@@ -1,0 +1,177 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">x86</Platform>
+    <ProductVersion>8.0.30703</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{21ACF3DA-2710-4ECE-83F3-1F821EF2E22B}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>MercurioGenerator</RootNamespace>
+    <AssemblyName>MercurioGenerator</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <TargetFrameworkProfile />
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|x86' ">
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Newtonsoft.Json, Version=13.0.0.0, Culture=neutral, PublicKeyToken=30ad4fe6b2a6aeed, processorArchitecture=MSIL">
+      <HintPath>..\packages\Newtonsoft.Json.13.0.1\lib\net45\Newtonsoft.Json.dll</HintPath>
+    </Reference>
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Management" />
+    <Reference Include="System.Net.Http" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.ServiceProcess" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Classes\Apic.cs" />
+    <Compile Include="Classes\Banner.cs" />
+    <Compile Include="Classes\Configurations.cs" />
+    <Compile Include="Classes\DatabaseHelper.cs" />
+    <Compile Include="Classes\Elumen.cs" />
+    <Compile Include="Classes\Canvas.cs" />
+    <Compile Include="Classes\DataAccess.cs" />
+    <Compile Include="Classes\Helpers.cs" />
+    <Compile Include="Classes\HttpClientFactory.cs" />
+    <Compile Include="Classes\HttpWebRequestWrapper.cs" />
+    <Compile Include="Classes\Mdm.cs" />
+    <Compile Include="Classes\SqlDataReaderExtensions.cs" />
+    <Compile Include="Classes\Tracker.cs" />
+    <Compile Include="Classes\Utilities.cs" />
+    <Compile Include="Generator.cs" />
+    <Compile Include="Interfaces\IHttpWebRequest.cs" />
+    <Compile Include="Models\Canvas\BlueprintCourse.cs" />
+    <Compile Include="Models\Canvas\BlueprintMigration.cs" />
+    <Compile Include="Models\Canvas\BlueprintSubscription.cs" />
+    <Compile Include="Models\Canvas\ContentMigration.cs" />
+    <Compile Include="Models\Canvas\Counts.cs" />
+    <Compile Include="Models\Canvas\CourseCanvas.cs" />
+    <Compile Include="Models\Canvas\Data.cs" />
+    <Compile Include="Models\Canvas\Errors.cs" />
+    <Compile Include="Models\Canvas\Import.cs" />
+    <Compile Include="Models\Canvas\Login.cs" />
+    <Compile Include="Models\Canvas\Permissions.cs" />
+    <Compile Include="Models\Canvas\Resultado.cs" />
+    <Compile Include="Models\Canvas\Settings.cs" />
+    <Compile Include="Models\Canvas\Statistics.cs" />
+    <Compile Include="Models\Canvas\UserCanvas.cs" />
+    <Compile Include="Models\Banner\Correos.cs" />
+    <Compile Include="Models\Elumen\ErrorElumen.cs" />
+    <Compile Include="Models\Elumen\DataElumen.cs" />
+    <Compile Include="Models\Elumen\ContextElumen.cs" />
+    <Compile Include="Models\Elumen\MetaData.cs" />
+    <Compile Include="Models\Elumen\FacultyEnrollment.cs" />
+    <Compile Include="Models\Elumen\Auth.cs" />
+    <Compile Include="Models\Elumen\Token.cs" />
+    <Compile Include="Models\Banner\Identificadores.cs" />
+    <Compile Include="Models\MDM\Persona.cs" />
+    <Compile Include="Models\Unificacion.cs" />
+    <Compile Include="MercurioGenerator.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="MercurioGenerator.Designer.cs">
+      <DependentUpon>MercurioGenerator.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Models\Instruccion.cs" />
+    <Compile Include="Models\Solicitud.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="ProjectInstaller.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="ProjectInstaller.Designer.cs">
+      <DependentUpon>ProjectInstaller.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="app.config" />
+    <None Include="MercurioGenerator.exe.config">
+      <SubType>Designer</SubType>
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+    <None Include="packages.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="ProjectInstaller.resx">
+      <DependentUpon>ProjectInstaller.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include=".NETFramework,Version=v4.0">
+      <Visible>False</Visible>
+      <ProductName>Microsoft .NET Framework 4 %28x86 and x64%29</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.4.5">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 4.5</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup />
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

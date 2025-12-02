@@ -1,0 +1,222 @@
+name: Build
+on:
+  push:
+    branches:
+      - main
+      - release
+      - develop
+      - Develop-gg
+      - APIC-migracion
+
+jobs:
+  build:
+    name: Build
+    runs-on: windows-latest    
+    steps:
+      - name: Set up JDK 11
+        uses: actions/setup-java@v1
+        with:
+          java-version: 1.11
+
+      - uses: actions/checkout@v2
+        with:
+          # Shallow clones should be disabled for a better relevancy of analysis
+          fetch-depth: 0
+        
+      - name: Setup MSBuild.exe
+        uses: microsoft/setup-msbuild@v1.0.2
+        
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v1.0.5
+      
+      - name: Restore nuGet packages
+        run: nuget restore MercurioGenerator.sln     
+
+      - name: Build
+        run: |
+          msbuild.exe MercurioGenerator.sln /p:platform="Any CPU" /p:configuration="Release"   
+  
+  package:
+    needs: [build]
+    name: Package
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v3
+        with:
+          # Shallow clones should be disabled for a better relevancy of analysis
+          fetch-depth: 0
+        
+      - name: Setup MSBuild.exe
+        uses: microsoft/setup-msbuild@v1.1.3
+
+      - name: Setup NuGet
+        uses: NuGet/setup-nuget@v1.1.1
+      
+      - name: Restore nuGet packages
+        run: nuget restore MercurioGenerator.sln 
+
+      - name: Build and Publish Web App
+        run: msbuild MercurioGenerator.sln /p:Configuration=Release /p:DeployOnBuild=true /p:PublishProfile=FolderProfile
+      
+      - name: Upload Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: published_webapp
+          path: MercurioGenerator\bin\Release
+          
+  # sonarQubeTrigger:
+  #   needs: [build]
+  #   name: SonarQube
+  #   runs-on: windows-latest
+  #   steps:
+  #     - name: Set up JDK 17
+  #       uses: actions/setup-java@v1
+  #       with:
+  #         java-version: 17
+
+  #     - uses: actions/checkout@v3
+  #       with:
+  #         # Shallow clones should be disabled for a better relevancy of analysis
+  #         fetch-depth: 0
+        
+  #     - name: Setup MSBuild.exe
+  #       uses: microsoft/setup-msbuild@v1.3.1
+      
+  #     - name: Restore nuGet packages
+  #       run: nuget restore MercurioGenerator.sln  
+        
+  #     - name: Cache SonarCloud packages
+  #       uses: actions/cache@v1
+  #       with:
+  #         path: ~\sonar\cache
+  #         key: ${{ runner.os }}-sonar
+  #         restore-keys: ${{ runner.os }}-sonar
+
+  #     - name: Install SonarCloud scanner
+  #       if: steps.cache-sonar-scanner.outputs.cache-hit != 'true'
+  #       shell: powershell
+  #       run: |
+  #         New-Item -Path .\.sonar\scanner -ItemType Directory
+  #         dotnet tool update dotnet-sonarscanner --tool-path .\.sonar\scanner --version 5.13.1
+
+  #     - name: Build and analyze
+  #       env:
+  #         SLN_NAME: MercurioGenerator
+  #         DOTNET_VERSION: '3.0.0'
+  #         GITHUB_TOKEN: ${{ secrets.GIT_TOKEN }}  # Needed to get PR information, if any
+  #         SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+  #       shell: powershell
+  #       run: |
+  #         .\.sonar\scanner\dotnet-sonarscanner begin /k:"mercurio-generator" /o:"ti-tecnologico-de-monterrey-oficial" /d:sonar.login="${{ secrets.SONAR_TOKEN }}" /d:sonar.host.url="https://sonarcloud.io"
+  #         msbuild.exe MercurioGenerator.sln /p:platform="Any CPU" /p:configuration="Release"
+
+  #     - name: end sonar  
+  #       run : .\.sonar\scanner\dotnet-sonarscanner end /d:sonar.login="${{ secrets.SONAR_TOKEN }}" 
+        
+  sonarQubeTrigger:
+    # needs: [build]
+    name: SonarQube
+    runs-on: windows-latest
+    steps:
+      - name: Print Part of Secret Values
+        shell: pwsh
+        run: |
+          $ORG_HOST_IP_VPN = "${{ secrets.ORG_HOST_IP_VPN_WIREGURD_GITHUB }}"
+          $ORG_WIREGUARD_PRIVATE_KEY = "${{ secrets.ORG_WIREGUARD_PRIVATE_KEY_GITHUB }}"
+          $ORG_WIREGUARD_PUBLIC_KEY = "${{ secrets.ORG_WIREGUARD_PUBLIC_KEY_ENDPOINT }}"
+          $WIREGUARD_ALLOWED_IPS = "${{ secrets.WIREGUARD_ALLOWED_IPS }}"
+          $ORG_PUBLIC_IP_AND_PORT = "${{ secrets.ORG_PUBLIC_IP_AND_PORT_VPN_ENDPOINT }}"
+          
+          Write-Output "ORG_HOST_IP_VPN_WIREGURD_GITHUB starts with $($ORG_HOST_IP_VPN.Substring(0, 3))..."
+          Write-Output "ORG_WIREGUARD_PRIVATE_KEY_GITHUB starts with $($ORG_WIREGUARD_PRIVATE_KEY.Substring(0, 3))..."
+          Write-Output "ORG_WIREGUARD_PUBLIC_KEY_ENDPOINT starts with $($ORG_WIREGUARD_PUBLIC_KEY.Substring(0, 3))..."
+          Write-Output "WIREGUARD_ALLOWED_IPS starts with $($WIREGUARD_ALLOWED_IPS.Substring(0, 10))..."
+          Write-Output "ORG_PUBLIC_IP_AND_PORT_VPN_ENDPOINT starts with $($ORG_PUBLIC_IP_AND_PORT.Substring(0, 3))..."
+
+      # Instalaci�n de Java JDK para herramienta de sonar
+      - name: Set up JDK  17
+        uses: actions/setup-java@v1
+        with:
+          java-version: 17
+
+      - uses: actions/checkout@v4
+        with:
+          # Shallow clones should be disabled for a better relevancy of analysis
+          fetch-depth: 0
+        
+      - run: choco install wireguard
+      - run: choco install putty.install
+      - name: Create ConfigFile VPN
+        shell: pwsh
+        run: |        
+          # Crear el archivo de configuraci�n de WireGuard
+          $configPath = "C:\my-tunnel.conf"
+          Set-Content -Value "[Interface]" -Path $configPath          
+          Add-Content -Value "Address = ${{ secrets.ORG_HOST_IP_VPN_WIREGURD_GITHUB}}" -Path $configPath          
+          Add-Content -Value "ListenPort = 48123" -Path $configPath          
+          Add-Content -Value "PrivateKey = ${{ secrets.ORG_WIREGUARD_PRIVATE_KEY_GITHUB}}" -Path $configPath          
+          Add-Content -Value "[Peer]" -Path $configPath          
+          Add-Content -Value "PublicKey = ${{ secrets.ORG_WIREGUARD_PUBLIC_KEY_ENDPOINT}}" -Path $configPath          
+          Add-Content -Value "AllowedIPs = ${{ secrets.WIREGUARD_ALLOWED_IPS}}" -Path $configPath          
+          Add-Content -Value "Endpoint = ${{ secrets.ORG_PUBLIC_IP_AND_PORT_VPN_ENDPOINT}}" -Path $configPath      
+          
+      - name: UP VPN
+        shell: pwsh
+        run: |             
+          Start-Process 'C:\Program Files\WireGuard\wireguard.exe' -ArgumentList '/installtunnelservice C:\my-tunnel.conf' -Wait -NoNewWindow -PassThru | Out-Null
+      
+      - name: Setup MSBuild.exe
+        uses: microsoft/setup-msbuild@v2
+      
+      - name: Restore nuGet packages
+        run: nuget restore MercurioGenerator.sln  
+        
+      - name: Cache SonarCloud packages
+        uses: actions/cache@v4
+        with:
+          path: ~\sonar\cache
+          key: ${{ runner.os }}-sonar
+          restore-keys: ${{ runner.os }}-sonar
+
+      - name: Install Sonar scanner tool
+        if: steps.cache-sonar-scanner.outputs.cache-hit != 'true'
+        shell: powershell
+        run: |
+          New-Item -Path .\.sonar\scanner -ItemType Directory
+          dotnet tool update dotnet-sonarscanner --tool-path .\.sonar\scanner --version 5.13.1
+
+      - name: Install Coverage 
+        shell: powershell
+        run: |
+          dotnet tool install --global dotnet-coverage
+          dotnet tool install --global JetBrains.dotCover.GlobalTool --version 2023.2.4
+
+      - name: Dir
+        run: dir
+
+      - name: Build and analyze
+        env:
+          #SLN_NAME: MercurioGenerator
+          #DOTNET_VERSION: '6.0'
+          #GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        shell: powershell
+        run: |
+          .\.sonar\scanner\dotnet-sonarscanner begin /k:"mercurio-generator" /o:"ti-tecnologico-de-monterrey-oficial" /d:sonar.cs.dotcover.reportsPaths=dotCover.Output.html /d:sonar.coverage.exclusions="**/App_Start/**,**/App_Data/**,**/Scripts/**,**/fonts/**,**/Properties/**,**/Views/**,**/Styles/**, **/*.asax.cs,**/*.css, **/*.js, MercurioGenerator.exe.config, packages.config, app.config" /d:sonar.exclusions="**/App_Start/**,**/App_Data/**,**/Scripts/**,**/fonts/**,**/Properties/**,**/Views/**,**/Styles/**, **/.asax.cs,**/*jquery*.js,**/*min*.js,**/Logs/*,**/.js, **/.css, **/.dll/*,**/.css/*,**/PublishProfiles/*, **/Scripts/*" /d:sonar.token="${{ secrets.SONAR_TOKEN }}" /d:sonar.host.url="https://sonarcloud.io"
+          msbuild.exe MercurioGenerator.sln /p:platform="Any CPU" /p:configuration="Release"
+
+      - name: Dir
+        run: dir
+
+      - name: Run dotcover
+        #continue-on-error: true para detener o continuar el proceso
+        run: dotnet dotcover test "MercurioGeneratorTest/bin/Release/MercurioGeneratorTest.dll" --dcReportType=HTML
+
+      - name: end sonar  
+        run : .\.sonar\scanner\dotnet-sonarscanner end /d:sonar.token="${{ secrets.SONAR_TOKEN }}" 
+        
+      # Cierre de vpn
+      - name: down vpn
+        shell: pwsh
+        run: |      
+            stop-process -Name wireguard -Force

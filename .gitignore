@@ -1,0 +1,7 @@
+.vs/MercurioGenerator
+MercurioGenerator/.vs
+MercurioGenerator/bin/Debug
+MercurioGenerator/obj
+packages/
+/.vs/mercurio-generator/v17
+/MercurioGeneratorTest/obj/Release

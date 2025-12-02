@@ -1,0 +1,41 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.3.32922.545
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MercurioGenerator", "MercurioGenerator\MercurioGenerator.csproj", "{21ACF3DA-2710-4ECE-83F3-1F821EF2E22B}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MercurioGeneratorTest", "MercurioGeneratorTest\MercurioGeneratorTest.csproj", "{D348BE10-38A8-4008-B043-A6BAB9BD0A97}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Debug|x86 = Debug|x86
+		Release|Any CPU = Release|Any CPU
+		Release|x86 = Release|x86
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{21ACF3DA-2710-4ECE-83F3-1F821EF2E22B}.Debug|Any CPU.ActiveCfg = Debug|x86
+		{21ACF3DA-2710-4ECE-83F3-1F821EF2E22B}.Debug|Any CPU.Build.0 = Debug|x86
+		{21ACF3DA-2710-4ECE-83F3-1F821EF2E22B}.Debug|x86.ActiveCfg = Debug|x86
+		{21ACF3DA-2710-4ECE-83F3-1F821EF2E22B}.Debug|x86.Build.0 = Debug|x86
+		{21ACF3DA-2710-4ECE-83F3-1F821EF2E22B}.Release|Any CPU.ActiveCfg = Release|x86
+		{21ACF3DA-2710-4ECE-83F3-1F821EF2E22B}.Release|Any CPU.Build.0 = Release|x86
+		{21ACF3DA-2710-4ECE-83F3-1F821EF2E22B}.Release|x86.ActiveCfg = Release|x86
+		{21ACF3DA-2710-4ECE-83F3-1F821EF2E22B}.Release|x86.Build.0 = Release|x86
+		{D348BE10-38A8-4008-B043-A6BAB9BD0A97}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{D348BE10-38A8-4008-B043-A6BAB9BD0A97}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{D348BE10-38A8-4008-B043-A6BAB9BD0A97}.Debug|x86.ActiveCfg = Debug|x86
+		{D348BE10-38A8-4008-B043-A6BAB9BD0A97}.Debug|x86.Build.0 = Debug|x86
+		{D348BE10-38A8-4008-B043-A6BAB9BD0A97}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{D348BE10-38A8-4008-B043-A6BAB9BD0A97}.Release|Any CPU.Build.0 = Release|Any CPU
+		{D348BE10-38A8-4008-B043-A6BAB9BD0A97}.Release|x86.ActiveCfg = Release|Any CPU
+		{D348BE10-38A8-4008-B043-A6BAB9BD0A97}.Release|x86.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {9A7E01BB-41DF-477A-832A-891C247C9C6A}
+	EndGlobalSection
+EndGlobal
